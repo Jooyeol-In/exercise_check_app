@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon-192.svg" sizes="192x192" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/icon-512.svg">
+    <title>운동 프로그램 체크</title>
+    <meta name="description" content="유튜브 운동 영상을 보고 따라하며, 매일 수행 여부를 체크할 수 있는 웹앱">
+    <link rel="preconnect" href="https://i.ytimg.com">
+    <link rel="preconnect" href="https://www.youtube.com">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="app-header" role="banner">
+      <h1>운동 프로그램</h1>
+      <p class="subtitle">영상 보고 따라하고, 매일 체크하세요</p>
+    </header>
+
+    <main id="app" class="container" role="main">
+      <section aria-labelledby="date-title" class="card">
+        <div class="date-row">
+          <h2 id="date-title">오늘 날짜</h2>
+          <input id="datePicker" type="date" aria-label="날짜 선택">
+        </div>
+        <p class="hint">날짜를 변경하여 해당 일자의 수행 여부를 기록/확인할 수 있어요.</p>
+      </section>
+
+      <section aria-labelledby="programs-title" class="grid-2">
+        <h2 id="programs-title" class="sr-only">운동 프로그램 목록</h2>
+
+        <article class="card" aria-labelledby="p1-title">
+          <header class="card-header">
+            <h3 id="p1-title">프로그램 1</h3>
+            <label class="check">
+              <input type="checkbox" id="p1-done" aria-label="프로그램 1 오늘 완료">
+              <span>오늘 완료</span>
+            </label>
+          </header>
+          <div class="video-wrap">
+            <iframe
+              title="프로그램 1 유튜브 영상"
+              width="560" height="315"
+              src="https://www.youtube.com/embed/8S2_YuzWkh0?rel=0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="video-caption">
+            출처: <a href="https://www.youtube.com/watch?v=8S2_YuzWkh0&list=PLLkzP6uwkKtTndnq_3CyBFucobCfUtcMJ&index=1" target="_blank" rel="noopener noreferrer">YouTube 영상 보기</a>
+          </p>
+        </article>
+
+        <article class="card" aria-labelledby="p2-title">
+          <header class="card-header">
+            <h3 id="p2-title">프로그램 2</h3>
+            <label class="check">
+              <input type="checkbox" id="p2-done" aria-label="프로그램 2 오늘 완료">
+              <span>오늘 완료</span>
+            </label>
+          </header>
+          <div class="video-wrap">
+            <iframe
+              title="프로그램 2 유튜브 영상"
+              width="560" height="315"
+              src="https://www.youtube.com/embed/cVZzV9CKoH8?rel=0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="video-caption">
+            출처: <a href="https://www.youtube.com/watch?v=cVZzV9CKoH8&list=PLLkzP6uwkKtTndnq_3CyBFucobCfUtcMJ&index=2" target="_blank" rel="noopener noreferrer">YouTube 영상 보기</a>
+          </p>
+        </article>
+      </section>
+
+      <section aria-labelledby="summary-title" class="card">
+        <h2 id="summary-title">진행 요약</h2>
+        <div class="summary">
+          <div class="summary-item">
+            <div class="summary-label">최근 7일 완료(두 프로그램)</div>
+            <div id="summary-7d" class="week-grid" aria-live="polite"></div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">스트릭(연속 수행 일수)</div>
+            <div class="streaks">
+              <span>프로그램 1: <strong id="streak-p1">0</strong>일</span>
+              <span>프로그램 2: <strong id="streak-p2">0</strong>일</span>
+              <span>전체(둘 다 수행): <strong id="streak-both">0</strong>일</span>
+            </div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">진행률(최근 7일 기준)</div>
+            <div class="progress-rows">
+              <div class="progress-row"><span>프로그램 1</span><progress id="prog-p1" value="0" max="7"></progress><span id="prog-p1-text">0/7</span></div>
+              <div class="progress-row"><span>프로그램 2</span><progress id="prog-p2" value="0" max="7"></progress><span id="prog-p2-text">0/7</span></div>
+              <div class="progress-row"><span>둘 다</span><progress id="prog-both" value="0" max="7"></progress><span id="prog-both-text">0/7</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+    </main>
+
+    <footer class="app-footer" role="contentinfo">
+      <small>영상 출처: YouTube. 각 영상의 저작권은 해당 채널/저작자에게 있습니다.</small>
+    </footer>
+
+    <script src="./app.js" defer></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
+  </html>
+
+
